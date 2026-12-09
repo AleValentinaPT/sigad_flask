@@ -32,7 +32,7 @@ def create_app(config_class=Config):
     from models import User
     @login_manager.user_loader
     def load_user(uid):
-        return User.query.get(int(uid))
+        return db.session.get(User, int(uid))
 
     # registrar blueprints
     from routes_public import bp as public_bp
