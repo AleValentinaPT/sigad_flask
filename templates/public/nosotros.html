@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Nosotros · {{inst.nombre}}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h2>Nosotros</h2>
+    <p class="text-secondary">El {{inst.nombre}}, {{inst.aleman}}, es una institución educativa binacional fundada el {{inst.fundacion}} en La Paz, Bolivia, dedicada a la formación integral trilingüe de sus estudiantes.</p>
+
+    <div class="row g-4 mt-2">
+      <div class="col-md-6"><div class="card-soft h-100"><div class="card-header">Misión</div><div class="card-body"><p class="mb-0">Formar personas íntegras, críticas y solidarias mediante una educación académica, cultural y lingüística de excelencia, articulando la identidad boliviana y alemana y preparando a los estudiantes para asumir responsabilidades en una sociedad globalizada.</p></div></div></div>
+      <div class="col-md-6"><div class="card-soft h-100"><div class="card-header">Visión</div><div class="card-body"><p class="mb-0">Ser referente educativo binacional en Bolivia, reconocido por su propuesta pedagógica de inmersión, su compromiso con la diversidad y la formación de ciudadanos capaces de cursar estudios superiores en Bolivia y Alemania.</p></div></div></div>
+    </div>
+
+    <div class="card-soft mt-4"><div class="card-header">Lo que nos distingue</div><div class="card-body">
+      <div class="row g-3">
+        {% set dist = [('Idiomas','Inmersión en alemán y español con inglés desde edades tempranas.'),('Bachillerato dual','Bachillerato boliviano y Abitur alemán al culminar secundaria.'),('Encuentro cultural','Programas de intercambio y formación profesional dual.'),('Acompañamiento','Equipo de orientación, psicología y psicopedagogía por nivel.')] %}
+        {% for t,d in dist %}<div class="col-md-6"><div class="d-flex gap-3"><i class="bi bi-check-circle-fill text-success fs-4"></i><div><b>{{t}}</b><p class="text-secondary small mb-0">{{d}}</p></div></div></div>{% endfor %}
+      </div>
+    </div></div>
+  </div>
+</section>
+
+{# Dirección y autoridades #}
+<section class="section bg-white">
+  <div class="container">
+    <h2>Dirección y autoridades</h2>
+    {% set cargos_dir = ['Director General','Directora Académica Boliviana','Subdirector Alemán','Directora Administrativa','Coordinadora Abitur','Directora de Primaria','Directora de Kindergarten'] %}
+    {% set aut = autoridades | selectattr('cargo','ne',None) | list %}
+    {% if aut %}
+    <div class="row g-3 mt-2">
+      {% for u in aut %}
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card-soft text-center h-100"><div class="card-body">
+          <div class="rounded-circle bg-pri text-white d-inline-flex align-items-center justify-content-center mb-2" style="width:64px;height:64px;font-size:1.4rem;font-weight:700">{{u.iniciales}}</div>
+          <div class="fw-semibold small">{{u.nombre_completo}}</div>
+          <div class="text-secondary small">{{u.cargo}}</div>
+          {% if u.email %}<a href="mailto:{{u.email}}" class="btn btn-sm btn-outline-pri mt-2"><i class="bi bi-envelope"></i></a>{% endif %}
+        </div></div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-secondary">No hay autoridades registradas.</p>
+    {% endif %}
+  </div>
+</section>
+
+{# Historia y himno #}
+<section class="section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-7"><div class="card-soft h-100"><div class="card-header">Historia</div><div class="card-body"><p>El colegio fue fundado el 10 de mayo de 1923 por iniciativa de la comunidad alemana en La Paz, con el propósito de preservar el idioma y la cultura alemana y ofrecer una formación académica de calidad. A lo largo de más de un siglo, la institución ha crecido hasta reunir a más de mil estudiantes en sus niveles de Kindergarten, Primaria y Secundaria, consolidándose como puente educativo entre Bolivia y Alemania.</p><p class="mb-0">Con certificaciones en reiteradas oportunidades, el colegio combina el currículo boliviano con el plan de estudios alemán, lo que permite a sus egresados acceder al Bachillerato boliviano y al Abitur, habilitándolos para estudios superiores en ambos países.</p></div></div></div>
+      <div class="col-md-5"><div class="card-soft h-100"><div class="card-header">Himno a Bolivia</div><div class="card-body"><p class="small">El himno nacional de Bolivia está disponible para su visualización y descarga en formato PDF para actos cívicos institucionales.</p><div class="ratio ratio-16x9 mb-2"><div class="bg-pri text-white d-flex align-items-center justify-content-center rounded"><i class="bi bi-music-note-beamed fs-1"></i></div></div><a href="#" class="btn btn-outline-pri btn-sm"><i class="bi bi-download me-1"></i>Descargar PDF</a></div></div></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

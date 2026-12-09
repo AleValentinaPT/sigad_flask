@@ -1,0 +1,38 @@
+{% extends "portal_base.html" %}
+{% from "macros.html" import empty %}
+{% block title %}Horario · SIGAD{% endblock %}
+{% block heading %}Horario semanal{% endblock %}
+{% block content %}
+{% if selector %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div class="text-secondary small">Seleccione un aula para ver su horario.</div>
+  <form method="get" class="d-flex gap-2"><select name="aula" class="form-select form-select-sm" onchange="this.form.submit()">
+    {% for a in aulas %}<option value="{{a.id}}" {% if aula and aula.id==a.id %}selected{% endif %}>{{a.nombre}}</option>{% endfor %}
+  </select></form>
+</div>
+{% elif aula %}
+<div class="alert alert-primary small py-2"><i class="bi bi-info-circle me-1"></i>Horario del aula <b>{{aula.nombre}}</b>.</div>
+{% elif docente %}
+<div class="alert alert-primary small py-2"><i class="bi bi-info-circle me-1"></i>Su horario docente: clases que imparte.</div>
+{% endif %}
+
+{% if grid %}
+<div class="table-responsive"><table class="table table-bordered text-center align-middle" style="background:#fff">
+  <thead class="table-light"><tr><th style="min-width:90px">Hora</th>{% for d in dias %}<th>{{d}}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for b in bloques %}
+    <tr><td class="fw-semibold small">{{b[0]}}<br><span class="text-secondary">{{b[1]}}</span></td>
+    {% for d in dias %}
+      {% set c = grid.get((d, b[0])) %}
+      {% if c %}
+      <td class="p-1"><div class="rounded p-2 text-white" style="background:linear-gradient(135deg,#1b3a6b,#3a6cb0)">
+        <div class="small fw-bold">{{c[0]}}</div><div class="small opacity-75">{{c[1]}}</div></div></td>
+      {% else %}<td class="p-1"></td>{% endif %}
+    {% endfor %}</tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% else %}
+{{ empty('No hay horario asignado.', 'bi-clock-history') }}
+{% endif %}
+{% endblock %}

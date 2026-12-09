@@ -1,0 +1,17 @@
+{% extends "portal_base.html" %}
+{% block title %}Nueva materia · SIGAD{% endblock %}
+{% block heading %}Nueva materia{% endblock %}
+{% block content %}
+<div class="card-soft"><div class="card-body">
+<form method="post">
+  <div class="row g-3">
+    <div class="col-md-3"><label class="form-label small">Código</label><input class="form-control" name="codigo" maxlength="6" required></div>
+    <div class="col-md-5"><label class="form-label small">Nombre</label><input class="form-control" name="nombre" required></div>
+    <div class="col-md-2"><label class="form-label small">Área</label><select class="form-select" name="area">{% for a in ['Ciencias','Letras','Idiomas','Tecnología','Otros'] %}<option>{{a}}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><label class="form-label small">Nivel</label><select class="form-select" name="nivel"><option value="">Ambos</option>{% for n in niveles %}<option value="{{n}}">{{n|capitalize}}</option>{% endfor %}</select></div>
+  </div>
+  <div class="mt-3"><button class="btn btn-pri"><i class="bi bi-save me-1"></i>Guardar</button>
+  <a href="{{ url_for('admin.materias') }}" class="btn btn-outline-pri">Cancelar</a></div>
+</form>
+</div></div>
+{% endblock %}

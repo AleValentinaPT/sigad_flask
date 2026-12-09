@@ -1,0 +1,39 @@
+{% extends "portal_base.html" %}
+{% from "macros.html" import grade, empty %}
+{% block title %}Mis materias · SIGAD{% endblock %}
+{% block heading %}Mis materias y calificaciones{% endblock %}
+{% block content %}
+{% if aula %}<div class="alert alert-primary small py-2 mb-3"><i class="bi bi-info-circle me-1"></i>Aula: <b>{{aula.nombre}}</b>. Materias asignadas a tu sección.</div>{% endif %}
+{% if tabla %}
+<div class="table-responsive"><table class="table table-hover align-middle">
+  <thead><tr><th>Materia</th><th>Área</th><th class="text-center">1er Trim.</th><th class="text-center">2do Trim.</th><th class="text-center">3er Trim.</th><th class="text-center">Promedio</th><th class="text-center">Tareas</th></tr></thead>
+  <tbody>
+  {% for r in tabla %}
+    {% set am = r.am %}
+    <tr>
+      <td><b>{{am.materia.nombre}}</b><br><small class="text-secondary">{{am.docente.nombre_completo}}</small></td>
+      <td><span class="badge text-bg-light border">{{am.materia.area}}</span></td>
+      <td class="text-center">{{ grade(r.notas[1].nota) if 1 in r.notas else '<span class="text-secondary">—</span>'|safe }}</td>
+      <td class="text-center">{{ grade(r.notas[2].nota) if 2 in r.notas else '<span class="text-secondary">—</span>'|safe }}</td>
+      <td class="text-center">{{ grade(r.notas[3].nota) if 3 in r.notas else '<span class="text-secondary">—</span>'|safe }}</td>
+      <td class="text-center">{{ grade(r.prom) }}</td>
+      <td class="text-center">
+        {% set ts = am.tareas %}
+        {% if ts %}
+          <div class="dropdown"><button class="btn btn-sm btn-outline-pri dropdown-toggle" data-bs-toggle="dropdown">{{ts|length}}</button>
+          <ul class="dropdown-menu">
+          {% for t in ts %}
+            <li><a class="dropdown-item small" href="{{ url_for('estudiante.entregar_tarea', tarea_id=t.id) }}">{{t.titulo}} <span class="text-secondary">({{t.fecha_entrega.strftime('%d/%m')}})</span></a></li>
+          {% endfor %}
+          </ul></div>
+        {% else %}<span class="text-secondary small">—</span>{% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% if not puede_subir %}
+<div class="alert alert-info small"><i class="bi bi-info-circle me-1"></i>Los estudiantes de kínder visualizan las materias; la carga de entregas está habilitada para primaria y secundaria.</div>
+{% endif %}
+{% else %}{{ empty('Aún no tienes materias asignadas.', 'bi-journal-bookmark') }}{% endif %}
+{% endblock %}

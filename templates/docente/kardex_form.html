@@ -1,0 +1,29 @@
+{% extends "portal_base.html" %}
+{% block title %}Nueva anotación · SIGAD{% endblock %}
+{% block heading %}Nueva anotación de kárdex{% endblock %}
+{% block content %}
+<div class="card-soft"><div class="card-body">
+<form method="post">
+  <div class="mb-3"><label class="form-label small">Materia / paralelo</label>
+    <select class="form-select" name="aula_materia_id" id="amSel" required>
+    {% for am in ams %}<option value="{{am.id}}">{{am.materia.nombre}} — {{am.aula.nombre}}</option>{% endfor %}
+    </select></div>
+  <div class="mb-3"><label class="form-label small">Estudiante</label>
+    <select class="form-select" name="estudiante_id" id="estSel" required></select></div>
+  <div class="mb-3"><label class="form-label small">Tipo</label>
+    <select class="form-select" name="tipo"><option value="positivo">Positiva</option><option value="negativo">Negativa</option></select></div>
+  <div class="mb-3"><label class="form-label small">Observación</label><textarea class="form-control" name="observacion" rows="3" required></textarea></div>
+  <button class="btn btn-pri"><i class="bi bi-save me-1"></i>Registrar</button>
+  <a href="{{ url_for('docente.kardex') }}" class="btn btn-outline-pri">Cancelar</a>
+</form>
+</div></div>
+{% endblock %}
+{% block scripts %}
+<script>
+const amSel = document.getElementById('amSel'), estSel = document.getElementById('estSel');
+async function loadEst(){ estSel.innerHTML='<option>Cargando…</option>';
+  const r = await fetch("{{ url_for('docente.kardex_estudiantes', am_id=0) }}".replace('/0','/'+amSel.value));
+  const data = await r.json(); estSel.innerHTML = data.map(e=>`<option value="${e.id}">${e.nombre}</option>`).join(''); }
+amSel.addEventListener('change', loadEst); loadEst();
+</script>
+{% endblock %}

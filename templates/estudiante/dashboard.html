@@ -1,0 +1,28 @@
+{% extends "portal_base.html" %}
+{% from "macros.html" import kpi, grade, nivel_badge %}
+{% block title %}Mi panel · SIGAD{% endblock %}
+{% block heading %}Mi panel estudiantil{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+  <div><h4 class="mb-1">Hola, {{current_user.nombres}}</h4>
+  <p class="text-secondary mb-0 small">{% if aula %}Aula: <b>{{aula.nombre}}</b> · {% endif %}Nivel: {{nivel_badge(nivel)}} · Gestión {{gestion}}</p></div>
+</div>
+<div class="row g-3">
+  <div class="col-6 col-lg-3">{{ kpi('bi-door-open-fill','#1b3a6b','Mi aula', aula.nombre if aula else '—', nivel_badge(nivel)) }}</div>
+  <div class="col-6 col-lg-3">{{ kpi('bi-journal-bookmark-fill','#6f42c1','Materias', materias) }}</div>
+  <div class="col-6 col-lg-3">{{ kpi('bi-graph-up-arrow','#c9a227','Promedio', promedio, 'de 100') }}</div>
+  <div class="col-6 col-lg-3">{{ kpi('bi-calendar-check-fill','#198754','Asistencia', rate~'%', 'presentismo') }}</div>
+</div>
+<div class="row g-3 mt-1">
+  <div class="col-6 col-lg-4">{{ kpi('bi-list-task','#dc3545','Tareas pendientes', tareas_pend) }}</div>
+  <div class="col-6 col-lg-4">{{ kpi('bi-clipboard-check-fill','#0d6efd','Anotaciones kárdex', kardex) }}</div>
+</div>
+<div class="row g-3 mt-1">
+  <div class="col-12"><div class="card-soft"><div class="card-header">Acciones rápidas</div><div class="card-body d-flex flex-wrap gap-2">
+    <a href="{{ url_for('estudiante.materias') }}" class="btn btn-pri"><i class="bi bi-journal-bookmark me-1"></i>Mis materias</a>
+    <a href="{{ url_for('common.horario') }}" class="btn btn-outline-pri"><i class="bi bi-clock me-1"></i>Mi horario</a>
+    <a href="{{ url_for('estudiante.kardex') }}" class="btn btn-outline-pri"><i class="bi bi-clipboard me-1"></i>Mi kárdex</a>
+    <a href="{{ url_for('estudiante.almuerzo') }}" class="btn btn-outline-pri"><i class="bi bi-cup-hot me-1"></i>Almuerzo</a>
+  </div></div></div>
+</div>
+{% endblock %}

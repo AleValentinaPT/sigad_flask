@@ -1,0 +1,17 @@
+{% extends "portal_base.html" %}
+{% block title %}Importar estudiantes · SIGAD{% endblock %}
+{% block heading %}Importación masiva desde Excel/CSV{% endblock %}
+{% block content %}
+<div class="card-soft"><div class="card-body">
+<p class="text-secondary small">Importe un listado de estudiantes. El archivo debe tener una fila de encabezado con las columnas: <code>nombres, apellidos, username, ci, email, telefono, password</code> (la contraseña es opcional, por defecto <code>estu123</code>). Todos los estudiantes se matricularán en el aula seleccionada.</p>
+<form method="post" enctype="multipart/form-data">
+  <div class="mb-3"><label class="form-label small">Aula destino</label><select class="form-select" name="aula_id" required>{% for a in aulas %}<option value="{{a.id}}">{{a.nombre}}</option>{% endfor %}</select></div>
+  <div class="mb-3"><label class="form-label small">Archivo (.xlsx o .csv)</label><input class="form-control" type="file" name="archivo" accept=".xlsx,.csv" required></div>
+  <button class="btn btn-pri"><i class="bi bi-upload me-1"></i>Importar</button>
+  <a href="{{ url_for('secretaria.estudiantes') }}" class="btn btn-outline-pri">Cancelar</a>
+</form>
+<div class="mt-3 small text-secondary"><b>Plantilla CSV de ejemplo:</b><pre class="bg-light p-2 rounded mt-1">nombres,apellidos,username,ci,email,telefono,password
+Ana,López Gómez,alopez,1234567,alopez@ds-lapaz.edu.bo,77712345,estu123
+Luis,Mamani Ríos,lmamani,1234568,lmamani@ds-lapaz.edu.bo,77712346,estu123</pre></div>
+</div></div>
+{% endblock %}

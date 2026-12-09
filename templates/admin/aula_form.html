@@ -1,0 +1,23 @@
+{% extends "portal_base.html" %}
+{% block title %}Nueva aula · SIGAD{% endblock %}
+{% block heading %}Nueva aula{% endblock %}
+{% block content %}
+<div class="card-soft"><div class="card-body">
+<form method="post">
+  <div class="row g-3">
+    <div class="col-md-4"><label class="form-label small">Nivel</label><select class="form-select" name="nivel" id="nivSel" required>{% for n in niveles %}<option value="{{n}}">{{n|capitalize}}</option>{% endfor %}</select></div>
+    <div class="col-md-4"><label class="form-label small">Grado</label><select class="form-select" name="grado" id="gradoSel" required></select></div>
+    <div class="col-md-4"><label class="form-label small">Paralelo</label><select class="form-select" name="paralelo" required>{% for p in paralelos %}<option>{{p}}</option>{% endfor %}</select></div>
+    <div class="col-md-4"><label class="form-label small">Capacidad</label><input type="number" class="form-control" name="capacidad" value="28" min="5" max="50"></div>
+  </div>
+  <div class="mt-3"><button class="btn btn-pri"><i class="bi bi-save me-1"></i>Guardar</button>
+  <a href="{{ url_for('admin.aulas') }}" class="btn btn-outline-pri">Cancelar</a></div>
+</form>
+</div></div>
+{% endblock %}
+{% block scripts %}
+<script>const g={{ grados_map | tojson }};
+const ns=document.getElementById('nivSel'),gs=document.getElementById('gradoSel');
+function fill(){gs.innerHTML=(g[ns.value]||[]).map(x=>`<option>${x}</option>`).join('');}
+ns.addEventListener('change',fill);fill();</script>
+{% endblock %}

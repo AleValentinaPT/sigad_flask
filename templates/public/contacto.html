@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Contacto · {{inst.nombre}}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <h2>Contacto</h2>
+        <p class="text-secondary">Central telefónica y horario de atención: lunes a viernes, 08:00 – 14:00.</p>
+        <ul class="list-unstyled mt-4">
+          <li class="mb-3 d-flex gap-3"><i class="bi bi-geo-alt-fill text-pri fs-5"></i><span><b>Dirección:</b> {{inst.direccion}}</span></li>
+          <li class="mb-3 d-flex gap-3"><i class="bi bi-telephone-fill text-pri fs-5"></i><span><b>Teléfonos:</b> {{inst.telefonos}}</span></li>
+          <li class="mb-3 d-flex gap-3"><i class="bi bi-envelope-fill text-pri fs-5"></i><span><b>Correo:</b> <a href="mailto:{{inst.email}}">{{inst.email}}</a></span></li>
+          <li class="mb-3 d-flex gap-3"><i class="bi bi-globe2 text-pri fs-5"></i><span><b>Web:</b> {{inst.web}}</span></li>
+          <li class="mb-3 d-flex gap-3"><i class="bi bi-award-fill text-gold fs-5"></i><span><b>Fundación:</b> {{inst.fundacion}}</span></li>
+        </ul>
+        <div class="d-flex gap-2">
+          <a href="https://www.facebook.com/dslapaz" class="btn btn-outline-pri btn-sm"><i class="bi bi-facebook me-1"></i>Facebook</a>
+          <a href="https://www.instagram.com/dslapaz" class="btn btn-outline-pri btn-sm"><i class="bi bi-instagram me-1"></i>Instagram</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card-soft h-100"><div class="card-header">Ubicación</div><div class="card-body p-0">
+          <div class="ratio ratio-4x3"><div class="bg-pri d-flex align-items-center justify-content-center text-white"><div class="text-center"><i class="bi bi-geo-alt fs-1"></i><p class="small mb-0 mt-2">{{inst.direccion}}</p></div></div></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

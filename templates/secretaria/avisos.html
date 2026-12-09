@@ -1,0 +1,22 @@
+{% extends "portal_base.html" %}
+{% from "macros.html" import empty, nivel_badge %}
+{% block title %}Avisos · SIGAD{% endblock %}
+{% block heading %}Avisos institucionales{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div class="text-secondary small">Avisos con visibilidad institucional general.</div>
+  <a href="{{ url_for('secretaria.aviso_nuevo') }}" class="btn btn-pri btn-sm"><i class="bi bi-plus-lg me-1"></i>Nuevo aviso</a>
+</div>
+{% if avisos %}
+<div class="row g-3">{% for a in avisos %}
+  <div class="col-md-6"><div class="card-soft h-100"><div class="card-body">
+    <div class="d-flex justify-content-between"><div class="small text-secondary">{{a.fecha.strftime('%d/%m/%Y')}}</div>
+    <form method="post" action="{{ url_for('secretaria.aviso_eliminar', aid=a.id) }}" onsubmit="return confirm('¿Eliminar aviso?')"><button class="btn btn-sm btn-outline-danger py-0 px-1"><i class="bi bi-x"></i></button></form></div>
+    <h6 class="mt-1">{{a.titulo}}</h6>
+    <p class="small text-secondary mb-1">{{a.contenido}}</p>
+    <div>{% if a.nivel_destino %}{{ nivel_badge(a.nivel_destino) }}{% else %}<span class="badge text-bg-light border">Todos los niveles</span>{% endif %}
+    {% if a.publicado %}<span class="badge bg-success ms-1">Publicado</span>{% else %}<span class="badge text-bg-secondary ms-1">Borrador</span>{% endif %}</div>
+  </div></div></div>
+{% endfor %}</div>
+{% else %}{{ empty('No hay avisos.', 'bi-megaphone') }}{% endif %}
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "portal_base.html" %}
+{% from "macros.html" import empty %}
+{% block title %}Kárdex global · SIGAD{% endblock %}
+{% block heading %}Kárdex global (solo lectura){% endblock %}
+{% block content %}
+<div class="alert alert-info small py-2"><i class="bi bi-info-circle me-1"></i>Consulta de todos los cursos para seguimiento disciplinario. <b>Solo lectura</b>: no puede editar ni eliminar registros.</div>
+<form method="get" class="row g-2 mb-3 align-items-end">
+  <div class="col-md-4"><label class="form-label small">Filtrar por nivel</label><select name="nivel" class="form-select form-select-sm" onchange="this.form.submit()"><option value="">Todos</option>{% for n in niveles %}<option value="{{n}}" {% if nivel_sel==n %}selected{% endif %}>{{n|capitalize}}</option>{% endfor %}</select></div>
+  <div class="col-md-4"><label class="form-label small">Filtrar por aula</label><select name="aula" class="form-select form-select-sm" onchange="this.form.submit()"><option value="">Todas</option>{% for a in aulas %}<option value="{{a.id}}" {% if aula_sel==a.id %}selected{% endif %}>{{a.nombre}}</option>{% endfor %}</select></div>
+</form>
+{% if regs %}
+<div class="table-responsive"><table class="table table-hover align-middle">
+  <thead><tr><th>Fecha</th><th>Tipo</th><th>Estudiante</th><th>Aula</th><th>Docente</th><th>Observación</th></tr></thead>
+  <tbody>{% for r in regs %}
+  <tr><td>{{r.fecha.strftime('%d/%m/%Y')}}</td>
+    <td>{% if r.tipo=='positivo' %}<span class="badge bg-success">Positiva</span>{% else %}<span class="badge bg-danger">Negativa</span>{% endif %}</td>
+    <td>{{r.estudiante.nombre_completo}}</td>
+    <td>{{r.aula_materia.aula.nombre if r.aula_materia else '—'}}</td>
+    <td>{{r.docente.nombre_completo}}</td><td>{{r.observacion}}</td></tr>
+  {% endfor %}</tbody>
+</table></div>
+{% else %}{{ empty('No hay anotaciones para el filtro.', 'bi-clipboard-check') }}{% endif %}
+{% endblock %}

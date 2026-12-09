@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Admisiones · {{inst.nombre}}{% endblock %}
+{% block content %}
+<section class="hero" style="padding:0">
+  <div class="grad-pri"></div><div class="overlay"></div>
+  <div class="container" style="padding:clamp(2rem,5vw,3.5rem) 0">
+    <h1 class="fw-bold">Admisiones {{gestion}}</h1>
+    <p class="lead opacity-75 mb-4" style="max-width:620px">Proceso de postulación para Kindergarten, Primaria y Secundaria. Conozca los pasos y complete su solicitud en línea.</p>
+    <div class="d-flex flex-wrap gap-2">
+      {% set pasos = ['Puertas abiertas','¿Quiénes pueden postular?','Postulación','Entrega de documentos','Visita / evaluación','Respuesta'] %}
+      {% for p in pasos %}<div class="step-pill"><b class="d-block">{{loop.index}}</b>{{p}}</div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="card-soft"><div class="card-header">Proceso de admisión (6 pasos)</div><div class="card-body">
+          <ol class="list-group list-group-numbered">
+            {% set det = [('Puertas abiertas','Fechas, horarios y enlace de registro. Video institucional y avisos de contacto.'),
+                          ('¿Quiénes pueden postular?','Kínder: rangos de edad por programa. Primaria: grados 1.º–6.º y requisitos de idioma. Secundaria: S1–S3 y S4–S6 con requisitos académicos y de idiomas.'),
+                          ('Postulación','Requisitos y documentos digitales: certificado de nacimiento, cédulas de los padres, fotos, libretas/boletines anteriores, certificados de idioma y solvencia.'),
+                          ('Entrega de documentos','Entrega presencial de documentación firmada en secretaría o dirección del nivel.'),
+                          ('Visita / evaluación','Kínder: tarde de visitas. Primaria: visita o evaluación diagnóstica. Secundaria: entrevista con orientación y pruebas diagnósticas.'),
+                          ('Respuesta','Notificación de resultados de admisión y contacto de seguimiento.')] %}
+            {% for t,d in det %}<li class="list-group-item"><b>{{t}}</b><p class="small text-secondary mb-0">{{d}}</p></li>{% endfor %}
+          </ol>
+        </div></div>
+      </div>
+      <div class="col-lg-5">
+        <div class="card-soft"><div class="card-header grad-pri text-white">Formulario de postulación</div><div class="card-body">
+          {% if enviado %}
+          <div class="text-center py-3"><i class="bi bi-check-circle-fill text-success fs-1"></i><h5 class="mt-2">Postulación registrada</h5><p class="text-secondary small">Secretaría se comunicará con usted al correo proporcionado.</p><a href="{{ url_for('public.inicio') }}" class="btn btn-pri btn-sm">Volver al inicio</a></div>
+          {% else %}
+          <form method="post">
+            <div class="mb-2"><label class="form-label small">Nombre del apoderado *</label><input class="form-control form-control-sm" name="apoderado" required></div>
+            <div class="mb-2"><label class="form-label small">Nombre del/la estudiante *</label><input class="form-control form-control-sm" name="estudiante" required></div>
+            <div class="mb-2"><label class="form-label small">Nivel solicitado *</label><select class="form-select form-select-sm" name="nivel_solicitado" id="nivelSel" required>
+              <option value="">Seleccione…</option>
+              {% for n,lbl in [('kinder','Kindergarten'),('primaria','Primaria'),('secundaria','Secundaria')] %}<option value="{{n}}">{{lbl}}</option>{% endfor %}
+            </select></div>
+            <div class="mb-2"><label class="form-label small">Grado solicitado *</label><select class="form-select form-select-sm" name="grado_solicitado" id="gradoSel" required></select></div>
+            <div class="mb-2"><label class="form-label small">Correo electrónico *</label><input class="form-control form-control-sm" type="email" name="email" required></div>
+            <div class="mb-2"><label class="form-label small">Teléfono</label><input class="form-control form-control-sm" name="telefono"></div>
+            <div class="mb-3"><label class="form-label small">Mensaje</label><textarea class="form-control form-control-sm" name="mensaje" rows="2"></textarea></div>
+            <button class="btn btn-pri w-100 btn-sm"><i class="bi bi-send me-1"></i>Enviar postulación</button>
+          </form>
+          {% endif %}
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% block scripts %}
+<script>
+const grados = {{ grados_por_nivel | tojson }};
+document.getElementById('nivelSel').addEventListener('change', e=>{
+  const g = grados[e.target.value]||[]; const s = document.getElementById('gradoSel');
+  s.innerHTML = g.map(x=>`<option>${x}</option>`).join('');
+});
+</script>
+{% endblock %}
+{% endblock %}

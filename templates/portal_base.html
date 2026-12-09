@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SIGAD · {{inst.nombre_corto}}{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      {% from "macros.html" import crest %}
+      {{ crest(32) }}
+      <div><b>SIGAD</b><small>{{inst.nombre_corto}}</small></div>
+    </div>
+    <div class="role-badge">{{ {'admin':'Administrador','secretaria':'Secretaría','docente':'Docente','estudiante':'Estudiante'}[current_user.role] }}</div>
+    <nav class="pb-2">
+      <a class="nav-link" href="{{ url_for('common.dashboard') }}"><i class="bi bi-speedometer2"></i>Panel</a>
+
+      {% if current_user.role == 'admin' %}
+      <a class="nav-link" href="{{ url_for('admin.usuarios') }}"><i class="bi bi-people-fill"></i>Usuarios</a>
+      <a class="nav-link" href="{{ url_for('admin.aulas') }}"><i class="bi bi-door-open-fill"></i>Aulas</a>
+      <a class="nav-link" href="{{ url_for('admin.materias') }}"><i class="bi bi-journal-bookmark-fill"></i>Materias</a>
+      <a class="nav-link" href="{{ url_for('admin.asignaciones') }}"><i class="bi bi-diagram-3-fill"></i>Asignaciones</a>
+      <a class="nav-link" href="{{ url_for('admin.horarios') }}"><i class="bi bi-clock-history"></i>Horarios</a>
+      <a class="nav-link" href="{{ url_for('admin.reportes') }}"><i class="bi bi-file-earmark-bar-graph-fill"></i>Reportes</a>
+
+      {% elif current_user.role == 'secretaria' %}
+      <a class="nav-link" href="{{ url_for('secretaria.avisos') }}"><i class="bi bi-megaphone-fill"></i>Avisos</a>
+      <a class="nav-link" href="{{ url_for('secretaria.eventos') }}"><i class="bi bi-calendar-event-fill"></i>Calendario</a>
+      <a class="nav-link" href="{{ url_for('secretaria.kardex_global') }}"><i class="bi bi-clipboard-check-fill"></i>Kárdex global</a>
+      <a class="nav-link" href="{{ url_for('secretaria.estudiantes') }}"><i class="bi bi-mortarboard-fill"></i>Estudiantes</a>
+      <a class="nav-link" href="{{ url_for('secretaria.admisiones') }}"><i class="bi bi-envelope-paper-fill"></i>Admisiones</a>
+      <a class="nav-link" href="{{ url_for('secretaria.menu') }}"><i class="bi bi-cup-hot-fill"></i>Menú comedor</a>
+
+      {% elif current_user.role == 'docente' %}
+      <a class="nav-link" href="{{ url_for('docente.materias') }}"><i class="bi bi-journal-bookmark-fill"></i>Materias/paralelos</a>
+      <a class="nav-link" href="{{ url_for('docente.tareas') }}"><i class="bi bi-list-task"></i>Tareas</a>
+      <a class="nav-link" href="{{ url_for('docente.kardex') }}"><i class="bi bi-clipboard-check-fill"></i>Kárdex</a>
+
+      {% elif current_user.role == 'estudiante' %}
+      <a class="nav-link" href="{{ url_for('estudiante.materias') }}"><i class="bi bi-journal-bookmark-fill"></i>Mis materias</a>
+      <a class="nav-link" href="{{ url_for('estudiante.kardex') }}"><i class="bi bi-clipboard-check-fill"></i>Mi kárdex</a>
+      <a class="nav-link" href="{{ url_for('estudiante.almuerzo') }}"><i class="bi bi-cup-hot-fill"></i>Almuerzo</a>
+      {% endif %}
+
+      <a class="nav-link" href="{{ url_for('common.horario') }}"><i class="bi bi-clock-history"></i>Mi horario</a>
+      <a class="nav-link" href="{{ url_for('common.calendario') }}"><i class="bi bi-calendar3"></i>Calendario</a>
+    </nav>
+    <div class="px-3 pb-3">
+      <a class="btn btn-outline-light w-100 btn-sm" href="{{ url_for('public.inicio') }}"><i class="bi bi-house me-1"></i>Sitio público</a>
+      <a class="btn btn-outline-light w-100 btn-sm mt-2" href="{{ url_for('auth.logout') }}"><i class="bi bi-box-arrow-right me-1"></i>Cerrar sesión</a>
+    </div>
+  </aside>
+  <div class="backdrop" id="backdrop" onclick="document.getElementById('sidebar').classList.remove('open');this.classList.remove('show')"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="btn btn-light btn-sm d-lg-none" onclick="document.getElementById('sidebar').classList.add('open');document.getElementById('backdrop').classList.add('show')"><i class="bi bi-list"></i></button>
+      <div class="d-flex align-items-center gap-2">
+        <i class="bi bi-grid-3x3-gap text-pri"></i><span class="fw-semibold">{% block heading %}Panel{% endblock %}</span>
+      </div>
+      <div class="ms-auto d-flex align-items-center gap-3">
+        <span class="d-none d-sm-inline small text-secondary">{{current_user.nombre_completo}}</span>
+        <div class="rounded-circle bg-pri text-white d-flex align-items-center justify-content-center" style="width:36px;height:36px;font-weight:700">{{current_user.iniciales}}</div>
+      </div>
+    </header>
+    <main class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for cat, msg in messages %}
+            <div class="alert alert-{{'danger' if cat=='error' else cat}} alert-dismissible fade show mb-3">{{msg}}<button class="btn-close" data-bs-dismiss="alert"></button></div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

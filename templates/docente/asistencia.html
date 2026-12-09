@@ -1,0 +1,27 @@
+{% extends "portal_base.html" %}
+{% block title %}Asistencia · SIGAD{% endblock %}
+{% block heading %}Registro de asistencia{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+  <div class="text-secondary small">{{am.aula.nombre}} · <b>{{am.materia.nombre}}</b></div>
+  <form method="get" class="d-flex gap-2 align-items-center">
+    <label class="small text-secondary mb-0">Fecha:</label>
+    <input type="date" name="fecha" value="{{fecha}}" class="form-control form-control-sm" style="width:auto" onchange="this.form.submit()">
+  </form>
+</div>
+<form method="post"><input type="hidden" name="fecha" value="{{fecha}}">
+<div class="d-flex gap-2 mb-3">
+  <button type="button" class="btn btn-sm btn-outline-success" onclick="document.querySelectorAll('.asist-sel').forEach(s=>s.value='presente')"><i class="bi bi-check2-all me-1"></i>Todos presentes</button>
+</div>
+<div class="table-responsive"><table class="table table-hover align-middle">
+  <thead><tr><th>Estudiante</th><th style="width:180px">Estado</th></tr></thead>
+  <tbody>{% for e in estudiantes %}
+  <tr><td><b>{{e.nombre_completo}}</b></td>
+    <td><select class="form-select form-select-sm asist-sel" name="est_{{e.id}}">
+      {% for o in opts %}<option value="{{o}}" {% if estados.get(e.id)==o %}selected{% endif %}>{{o|capitalize}}</option>{% endfor %}
+    </select></td>
+  </tr>{% endfor %}</tbody>
+</table></div>
+<button class="btn btn-success"><i class="bi bi-save me-1"></i>Guardar asistencia</button>
+</form>
+{% endblock %}

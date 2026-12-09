@@ -1,0 +1,18 @@
+{% extends "portal_base.html" %}
+{% from "macros.html" import empty %}
+{% block title %}Asignaciones · SIGAD{% endblock %}
+{% block heading %}Asignaciones docente↔aula↔materia{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div class="text-secondary small">{{rows|length}} asignaciones.</div>
+  <a href="{{ url_for('admin.asignacion_nuevo') }}" class="btn btn-pri btn-sm"><i class="bi bi-plus-lg me-1"></i>Nueva asignación</a>
+</div>
+<div class="table-responsive"><table class="table table-hover align-middle">
+  <thead><tr><th>Aula</th><th>Materia</th><th>Docente</th><th class="text-end">Acción</th></tr></thead>
+  <tbody>{% for am,aula,mat,doc in rows %}<tr>
+    <td><b>{{aula.nombre}}</b></td><td>{{mat.nombre}}</td><td>{{doc.nombre_completo}}</td>
+    <td class="text-end"><form method="post" action="{{ url_for('admin.asignacion_eliminar', amid=am.id) }}" class="d-inline" onsubmit="return confirm('¿Eliminar asignación?')"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form></td>
+  </tr>{% endfor %}</tbody>
+</table></div>
+{% if not rows %}{{ empty('No hay asignaciones.', 'bi-diagram-3') }}{% endif %}
+{% endblock %}

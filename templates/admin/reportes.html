@@ -1,0 +1,21 @@
+{% extends "portal_base.html" %}
+{% from "macros.html" import grade, empty %}
+{% block title %}Reportes · SIGAD{% endblock %}
+{% block heading %}Reportes académicos{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card-soft h-100"><div class="card-header d-flex justify-content-between">Top 10 estudiantes<a href="{{ url_for('admin.reporte_csv', kind='top') }}" class="btn btn-sm btn-light"><i class="bi bi-download me-1"></i>CSV</a></div>
+    {% if top %}<div class="table-responsive"><table class="table table-sm align-middle mb-0"><thead><tr><th>#</th><th>Estudiante</th><th class="text-end">Notas</th><th class="text-end">Promedio</th></tr></thead>
+    <tbody>{% for u,p,n in top %}<tr><td>{{loop.index}}</td><td>{{u.nombre_completo}}</td><td class="text-end">{{n}}</td><td class="text-end">{{ grade(p|round) }}</td></tr>{% endfor %}</tbody></table></div>
+    {% else %}{{ empty('Sin datos.', 'bi-bar-chart') }}{% endif %}
+  </div></div>
+  <div class="col-lg-6"><div class="card-soft h-100"><div class="card-header d-flex justify-content-between">Promedio por materia<a href="{{ url_for('admin.reporte_csv', kind='mat') }}" class="btn btn-sm btn-light"><i class="bi bi-download me-1"></i>CSV</a></div>
+    {% if por_mat %}<div class="table-responsive"><table class="table table-sm align-middle mb-0"><thead><tr><th>Materia</th><th class="text-end">Notas</th><th class="text-end">Promedio</th></tr></thead>
+    <tbody>{% for m,p,n in por_mat %}<tr><td>{{m.nombre}}</td><td class="text-end">{{n}}</td><td class="text-end">{{ grade(p|round) }}</td></tr>{% endfor %}</tbody></table></div>
+    {% else %}{{ empty('Sin datos.', 'bi-bar-chart') }}{% endif %}
+  </div></div>
+  <div class="col-12"><div class="card-soft"><div class="card-header d-flex justify-content-between">Asistencia por aula<a href="{{ url_for('admin.reporte_csv', kind='asist') }}" class="btn btn-sm btn-light"><i class="bi bi-download me-1"></i>CSV</a></div>
+    <div class="alert alert-info small mb-0 border-0 rounded-0">Reporte de asistencia disponible vía exportación CSV.</div>
+  </div></div>
+</div>
+{% endblock %}

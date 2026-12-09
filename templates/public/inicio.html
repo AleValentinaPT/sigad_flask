@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% from "macros.html" import crest %}
+{% block title %}{{inst.nombre}} · Deutsche Schule La Paz{% endblock %}
+{% block content %}
+{# Hero #}
+<header class="hero">
+  <div class="grad-pri"></div>
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <span class="badge bg-gold mb-2">+100 años formando líderes · 1923–{{gestion}}</span>
+        <h1 class="fw-bold" style="font-size:clamp(2rem,5vw,3.4rem)">Sistema de Gestión Académica Escolar</h1>
+        <p class="lead mt-3" style="max-width:600px">Portales educativos con acceso por roles para administración, secretaría, docentes y estudiantes del {{inst.nombre}}. Materias, calificaciones, asistencia, aulas, horarios, kárdex y admisiones.</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a href="{{ url_for('auth.login') }}" class="btn btn-gold btn-lg px-4"><i class="bi bi-box-arrow-in-right me-2"></i>Ingresar al sistema</a>
+          <a href="{{ url_for('public.niveles') }}" class="btn btn-outline-light btn-lg px-4">Niveles educativos</a>
+        </div>
+        <div class="row g-3 mt-4">
+          <div class="col-4"><div class="stat-chip"><b>{{total_est}}</b><small class="d-block opacity-75">Estudiantes</small></div></div>
+          <div class="col-4"><div class="stat-chip"><b>{{total_doc}}</b><small class="d-block opacity-75">Docentes</small></div></div>
+          <div class="col-4"><div class="stat-chip"><b>{{total_aulas}}</b><small class="d-block opacity-75">Aulas</small></div></div>
+        </div>
+      </div>
+      <div class="col-lg-5 text-center d-none d-lg-block">
+        <svg viewBox="0 0 360 280" style="max-width:340px;filter:drop-shadow(0 14px 30px rgba(0,0,0,.35))">
+          <rect x="10" y="220" width="340" height="50" fill="#c9a227" opacity=".25"/>
+          <rect x="40" y="120" width="280" height="110" fill="#fff"/>
+          <polygon points="30,125 180,60 330,125" fill="#c9a227"/>
+          <rect x="160" y="40" width="40" height="50" fill="#13243f"/>
+          <polygon points="155,40 180,18 205,40" fill="#c9a227"/>
+          <g fill="#1b3a6b"><rect x="70" y="150" width="40" height="50"/><rect x="130" y="150" width="40" height="50"/><rect x="190" y="150" width="40" height="50"/><rect x="250" y="150" width="40" height="50"/></g>
+          <g fill="#cfe3ff"><rect x="78" y="160" width="24" height="14"/><rect x="138" y="160" width="24" height="14"/><rect x="198" y="160" width="24" height="14"/><rect x="258" y="160" width="24" height="14"/><rect x="78" y="182" width="24" height="14"/><rect x="138" y="182" width="24" height="14"/><rect x="198" y="182" width="24" height="14"/><rect x="258" y="182" width="24" height="14"/></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+{# Niveles #}
+<section class="section">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2>Niveles educativos</h2>
+      <p class="text-secondary mx-auto" style="max-width:620px">Kindergarten, Primaria y Secundaria con plan trilingüe hacia el Bachillerato boliviano y el Abitur alemán.</p>
+    </div>
+    <div class="row g-4">
+      {% set niv = [('kinder','Kindergarten','K0–K2','grad-pri'),('primaria','Primaria','P1–P6','grad-gold'),('secundaria','Secundaria','S1–S6','')] %}
+      {% for key,titulo,grados,bg in niv %}
+      <div class="col-md-4">
+        <a href="{{ url_for('public.niveles', nivel=key) }}" class="text-reset">
+        <div class="level-card">
+          <div class="ill {{'grad-pri' if bg=='grad-pri' else 'grad-gold' if bg=='grad-gold' else ''}}" {% if not bg %}style="background:linear-gradient(135deg,#6f42c1,#8a5fd0)"{% endif %}>
+            <svg viewBox="0 0 200 140" width="180" height="120"><rect x="20" y="60" width="160" height="70" fill="#fff"/><polygon points="10,62 100,18 190,62" fill="#c9a227"/><rect x="80" y="30" width="40" height="22" fill="#13243f"/><text x="100" y="100" text-anchor="middle" fill="#1b3a6b" font-size="14" font-weight="bold">{{grados}}</text></svg>
+          </div>
+          <div class="p-3"><h6 class="mb-1">{{titulo}}</h6><p class="text-secondary small mb-0">{{grados}}</p></div>
+        </div></a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# Avisos institucionales #}
+{% if avisos %}
+<section class="section bg-white">
+  <div class="container">
+    <div class="text-center mb-4"><h2>Avisos institucionales</h2></div>
+    <div class="row g-3">
+      {% for a in avisos %}
+      <div class="col-md-4">
+        <div class="card-soft h-100"><div class="card-body">
+          <div class="small text-secondary"><i class="bi bi-calendar3 me-1"></i>{{a.fecha.strftime('%d/%m/%Y')}}</div>
+          <h6 class="mt-2">{{a.titulo}}</h6>
+          <p class="small text-secondary mb-0">{{a.contenido[:140]}}{% if a.contenido|length>140 %}…{% endif %}</p>
+        </div></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# Módulos del sistema #}
+<section class="section">
+  <div class="container">
+    <div class="text-center mb-4"><h2>Portales y módulos</h2><p class="text-secondary mx-auto" style="max-width:620px">Acceso segmentado por roles con matriz de permisos estricta.</p></div>
+    <div class="row g-3">
+      {% set mods = [('bi-person-badge-fill','#1b3a6b','Roles','Administrador, secretaría, docente y estudiante (por nivel)'),
+                     ('bi-journal-bookmark-fill','#fd7e14','Materias y notas','Calificaciones por trimestre con promedio automático'),
+                     ('bi-calendar-check-fill','#198754','Asistencia','Registro diario por materia y paralelo'),
+                     ('bi-list-task','#6f42c1','Tareas (Aula Virtual)','Asignación y entrega con calificación'),
+                     ('bi-clipboard-check-fill','#dc3545','Kárdex','Registro de conducta: escritura docente, lectura estudiante, global secretaría'),
+                     ('bi-megaphone-fill','#0d6efd','Avisos y calendario','Publicación institucional de secretaría'),
+                     ('bi-envelope-paper-fill','#c9a227','Admisiones','Postulación web y revisión por secretaría'),
+                     ('bi-cup-hot-fill','#198754','Comedor','Menú semanal (kínder) y mensual'),
+                     ('bi-database-fill','#13243f','Base relacional','SQLite vía SQLAlchemy, esquema normalizado')] %}
+      {% for icon,color,titulo,desc in mods %}
+      <div class="col-md-6 col-lg-4"><div class="card-soft p-3 h-100"><div class="d-flex gap-3"><div class="feature-icon" style="background:{{color}}1a;color:{{color}}"><i class="bi {{icon}}"></i></div><div><h6 class="mb-1">{{titulo}}</h6><p class="text-secondary small mb-0">{{desc}}</p></div></div></div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# CTA #}
+<section class="section grad-pri text-white">
+  <div class="container text-center">
+    <h2>Acceda a su portal</h2>
+    <p class="opacity-75">Cada perfil dispone de módulos y permisos específicos según la matriz institucional.</p>
+    <a href="{{ url_for('auth.login') }}" class="btn btn-gold btn-lg px-4"><i class="bi bi-box-arrow-in-right me-2"></i>Iniciar sesión</a>
+  </div>
+</section>
+{% endblock %}

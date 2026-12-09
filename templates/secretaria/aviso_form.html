@@ -1,0 +1,18 @@
+{% extends "portal_base.html" %}
+{% block title %}Nuevo aviso · SIGAD{% endblock %}
+{% block heading %}{{ 'Editar' if aviso else 'Nuevo' }} aviso{% endblock %}
+{% block content %}
+<div class="card-soft"><div class="card-body">
+<form method="post">
+  <div class="mb-3"><label class="form-label small">Título</label><input class="form-control" name="titulo" value="{{aviso.titulo if aviso else ''}}" required></div>
+  <div class="mb-3"><label class="form-label small">Contenido</label><textarea class="form-control" name="contenido" rows="4" required>{{aviso.contenido if aviso else ''}}</textarea></div>
+  <div class="mb-3"><label class="form-label small">Nivel destino</label>
+    <select class="form-select" name="nivel_destino"><option value="">Todos los niveles</option>
+    {% for n in niveles %}<option value="{{n}}" {% if aviso and aviso.nivel_destino==n %}selected{% endif %}>{{n|capitalize}}</option>{% endfor %}
+    </select></div>
+  <div class="form-check mb-3"><input class="form-check-input" type="checkbox" name="publicado" id="pub" {% if not aviso or aviso.publicado %}checked{% endif %}><label class="form-check-label small" for="pub">Publicado (visible en el sitio)</label></div>
+  <button class="btn btn-pri"><i class="bi bi-save me-1"></i>Guardar</button>
+  <a href="{{ url_for('secretaria.avisos') }}" class="btn btn-outline-pri">Cancelar</a>
+</form>
+</div></div>
+{% endblock %}

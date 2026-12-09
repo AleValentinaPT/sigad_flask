@@ -1,0 +1,30 @@
+{% extends "portal_base.html" %}
+{% from "macros.html" import empty %}
+{% block title %}Horarios · SIGAD{% endblock %}
+{% block heading %}Gestión de horarios{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div class="text-secondary small">Seleccione un aula para ver y editar su horario.</div>
+  <form method="get"><select name="aula" class="form-select form-select-sm" onchange="this.form.submit()">{% for a in aulas %}<option value="{{a.id}}" {% if aula and aula.id==a.id %}selected{% endif %}>{{a.nombre}}</option>{% endfor %}</select></form>
+</div>
+{% if aula and grid is mapping %}
+<div class="table-responsive"><table class="table table-bordered text-center align-middle" style="background:#fff">
+  <thead class="table-light"><tr><th style="min-width:90px">Hora</th>{% for d in dias %}<th>{{d}}</th>{% endfor %}</tr></thead>
+  <tbody>{% for b in bloques %}<tr><td class="fw-semibold small">{{b[0]}}<br><span class="text-secondary">{{b[1]}}</span></td>
+    {% for d in dias %}{% set c = grid.get((d, b[0])) %}
+      {% if c %}<td class="p-1"><div class="rounded p-2 text-white" style="background:linear-gradient(135deg,#1b3a6b,#3a6cb0)">
+        <div class="small fw-bold">{{c[0]}}</div><div class="small opacity-75">{{c[1]}}</div></div></td>
+      {% else %}
+      <td class="p-1"><form method="post" action="{{ url_for('admin.horario_nuevo') }}" class="d-block">
+        <input type="hidden" name="aula_materia_id" id="am_{{d}}_{{b[0]}}">
+        <input type="hidden" name="dia" value="{{d}}"><input type="hidden" name="hora_inicio" value="{{b[0]}}"><input type="hidden" name="hora_fin" value="{{b[1]}}">
+        <select class="form-select form-select-sm" name="aula_materia_id" onchange="if(this.value)this.form.submit()">
+          <option value="">+</option>{% for am in ams %}<option value="{{am.id}}">{{am.materia.nombre}}</option>{% endfor %}
+        </select></form></td>
+      {% endif %}
+    {% endfor %}</tr>{% endfor %}
+  </tbody>
+</table></div>
+<div class="small text-secondary mt-2"><i class="bi bi-info-circle me-1"></i>Para asignar una clase, elija la materia en la celda vacía del día y hora deseados. Use el formulario de cada celda.</div>
+{% else %}{{ empty('Seleccione un aula con asignaciones.', 'bi-clock-history') }}{% endif %}
+{% endblock %}

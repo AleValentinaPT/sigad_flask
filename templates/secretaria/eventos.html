@@ -1,0 +1,26 @@
+{% extends "portal_base.html" %}
+{% from "macros.html" import empty %}
+{% block title %}Calendario · SIGAD{% endblock %}
+{% block heading %}Eventos del calendario{% endblock %}
+{% block content %}
+<div class="card-soft mb-3"><div class="card-header">Agregar evento</div><div class="card-body">
+<form method="post" action="{{ url_for('secretaria.evento_nuevo') }}" class="row g-2 align-items-end">
+  <div class="col-md-3"><label class="form-label small">Título</label><input class="form-control form-control-sm" name="titulo" required></div>
+  <div class="col-md-2"><label class="form-label small">Fecha</label><input type="date" class="form-control form-control-sm" name="fecha" required></div>
+  <div class="col-md-2"><label class="form-label small">Tipo</label><select class="form-select form-select-sm" name="tipo">{% for t in ['examen','comunicado','evento'] %}<option>{{t}}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><label class="form-label small">Aula</label><select class="form-select form-select-sm" name="aula_id"><option value="">Todo el colegio</option>{% for a in aulas %}<option value="{{a.id}}">{{a.nombre}}</option>{% endfor %}</select></div>
+  <div class="col-md-3"><label class="form-label small">Descripción</label><input class="form-control form-control-sm" name="descripcion"></div>
+  <div class="col-12"><button class="btn btn-pri btn-sm"><i class="bi bi-plus-lg me-1"></i>Agregar</button></div>
+</form>
+</div></div>
+{% if eventos %}
+<div class="table-responsive"><table class="table table-hover align-middle">
+  <thead><tr><th>Fecha</th><th>Tipo</th><th>Título</th><th>Destino</th><th class="text-end">Acción</th></tr></thead>
+  <tbody>{% for e in eventos %}
+  <tr><td>{{e.fecha.strftime('%d/%m/%Y')}}</td><td><span class="badge text-bg-light border">{{e.tipo}}</span></td>
+    <td><b>{{e.titulo}}</b></td><td>{{e.aula.nombre if e.aula else 'Todo el colegio'}}</td>
+    <td class="text-end"><form method="post" action="{{ url_for('secretaria.evento_eliminar', eid=e.id) }}" onsubmit="return confirm('¿Eliminar evento?')"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form></td></tr>
+  {% endfor %}</tbody>
+</table></div>
+{% else %}{{ empty('No hay eventos.', 'bi-calendar3') }}{% endif %}
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "portal_base.html" %}
+{% from "macros.html" import empty, nivel_badge %}
+{% block title %}Estudiantes · SIGAD{% endblock %}
+{% block heading %}Gestión de estudiantes{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <form method="get" class="d-flex gap-2"><select name="nivel" class="form-select form-select-sm" onchange="this.form.submit()"><option value="">Todos los niveles</option>{% for n in niveles %}<option value="{{n}}" {% if nivel_sel==n %}selected{% endif %}>{{n|capitalize}}</option>{% endfor %}</select></form>
+  <div class="d-flex gap-2">
+    <a href="{{ url_for('secretaria.estudiante_importar') }}" class="btn btn-outline-pri btn-sm"><i class="bi bi-file-earmark-spreadsheet me-1"></i>Importar Excel/CSV</a>
+    <a href="{{ url_for('secretaria.estudiante_nuevo') }}" class="btn btn-pri btn-sm"><i class="bi bi-plus-lg me-1"></i>Nuevo</a>
+  </div>
+</div>
+{% if rows %}
+<div class="table-responsive"><table class="table table-hover align-middle">
+  <thead><tr><th>Usuario</th><th>Estudiante</th><th>CI</th><th>Nivel</th><th>Aula</th><th class="text-end">Acción</th></tr></thead>
+  <tbody>{% for u in rows %}
+  {% set ea = u.matriculas | selectattr('gestion','equalto',gestion) | first %}
+  <tr><td><code>{{u.username}}</code></td><td><b>{{u.nombre_completo}}</b></td><td>{{u.ci or '—'}}</td>
+    <td>{{ nivel_badge(u.nivel) if u.nivel else '—' }}</td>
+    <td>{{ea.aula.nombre if ea else '<span class="badge text-bg-warning">Sin aula</span>'|safe}}</td>
+    <td class="text-end">
+      <form method="post" action="{{ url_for('secretaria.estudiante_matricular') }}" class="d-flex gap-1 justify-content-end">
+        <input type="hidden" name="estudiante_id" value="{{u.id}}">
+        <select name="aula_id" class="form-select form-select-sm" style="width:auto">
+          {% for a in aulas %}<option value="{{a.id}}" {% if ea and ea.aula_id==a.id %}selected{% endif %}>{{a.nombre}}</option>{% endfor %}
+        </select>
+        <button class="btn btn-sm btn-outline-pri"><i class="bi bi-door-open"></i></button>
+      </form>
+    </td></tr>
+  {% endfor %}</tbody>
+</table></div>
+{% else %}{{ empty('No hay estudiantes.', 'bi-mortarboard') }}{% endif %}
+{% endblock %}

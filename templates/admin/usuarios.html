@@ -1,0 +1,22 @@
+{% extends "portal_base.html" %}
+{% from "macros.html" import role_badge, empty %}
+{% block title %}Usuarios · SIGAD{% endblock %}
+{% block heading %}Gestión de usuarios{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div class="text-secondary small">{{rows|length}} usuarios registrados.</div>
+  <a href="{{ url_for('admin.usuario_nuevo') }}" class="btn btn-pri btn-sm"><i class="bi bi-plus-lg me-1"></i>Nuevo usuario</a>
+</div>
+<div class="table-responsive"><table class="table table-hover align-middle">
+  <thead><tr><th>#</th><th>Usuario</th><th>Rol</th><th>Nombre</th><th>CI</th><th>Contacto</th><th>Estado</th><th class="text-end">Acciones</th></tr></thead>
+  <tbody>{% for u in rows %}
+  <tr><td>{{u.id}}</td><td><code>{{u.username}}</code></td><td>{{ role_badge(u.role) }}</td>
+    <td>{{u.nombre_completo}}{% if u.cargo %}<br><small class="text-secondary">{{u.cargo}}</small>{% endif %}</td>
+    <td>{{u.ci or '—'}}</td><td class="small">{{u.email or '—'}}<br><span class="text-secondary">{{u.telefono or ''}}</span></td>
+    <td>{% if u.activo %}<span class="badge bg-success">Activo</span>{% else %}<span class="badge text-bg-secondary">Inactivo</span>{% endif %}</td>
+    <td class="text-end"><a href="{{ url_for('admin.usuario_editar', uid=u.id) }}" class="btn btn-sm btn-outline-pri me-1"><i class="bi bi-pencil"></i></a>
+    <form method="post" action="{{ url_for('admin.usuario_eliminar', uid=u.id) }}" class="d-inline" onsubmit="return confirm('¿Eliminar usuario {{u.username}}?')"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form></td>
+  </tr>{% endfor %}</tbody>
+</table></div>
+{% if not rows %}{{ empty('No hay usuarios.', 'bi-people') }}{% endif %}
+{% endblock %}

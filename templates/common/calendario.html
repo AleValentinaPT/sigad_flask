@@ -1,0 +1,41 @@
+{% extends "portal_base.html" %}
+{% from "macros.html" import empty %}
+{% block title %}Calendario · SIGAD{% endblock %}
+{% block heading %}Calendario escolar{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="card-soft h-100"><div class="card-header">Próximos eventos</div>
+      {% if eventos %}
+      <ul class="list-group list-group-flush">
+        {% for e in eventos %}
+        <li class="list-group-item d-flex gap-3 align-items-center">
+          <div class="text-center bg-pri text-white rounded px-2 py-1" style="min-width:54px">
+            <div class="fw-bold">{{e.fecha.strftime('%d')}}</div><div class="small">{{e.fecha.strftime('%b')}}</div>
+          </div>
+          <div class="flex-grow-1"><b>{{e.titulo}}</b>
+            <div class="small text-secondary">{{ {'examen':'Examen','comunicado':'Comunicado','evento':'Evento'}[e.tipo] }}{% if e.aula %} · {{e.aula.nombre}}{% else %} · Todo el colegio{% endif %}</div>
+            {% if e.descripcion %}<div class="small text-secondary">{{e.descripcion}}</div>{% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}{{ empty('No hay eventos programados.', 'bi-calendar3') }}{% endif %}
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card-soft h-100"><div class="card-header">Avisos institucionales</div>
+      {% if avisos %}
+      <div class="list-group list-group-flush">
+        {% for a in avisos %}
+        <div class="list-group-item"><div class="small text-secondary">{{a.fecha.strftime('%d/%m/%Y')}}</div><b>{{a.titulo}}</b><p class="small text-secondary mb-0">{{a.contenido}}</p></div>
+        {% endfor %}
+      </div>
+      {% else %}{{ empty('Sin avisos.', 'bi-megaphone') }}{% endif %}
+    </div>
+  </div>
+</div>
+{% if current_user.role in ['estudiante'] %}
+<div class="alert alert-info small mt-3 mb-0"><i class="bi bi-info-circle me-1"></i>El calendario es de solo lectura para estudiantes.</div>
+{% endif %}
+{% endblock %}

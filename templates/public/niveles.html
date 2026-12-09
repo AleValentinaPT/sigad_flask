@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Niveles educativos · {{inst.nombre}}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+      <h2 class="mb-0">Niveles educativos</h2>
+      <div class="btn-group">
+        <a href="{{ url_for('public.niveles') }}" class="btn btn-sm {% if not nivel %}btn-pri{% else %}btn-outline-pri{% endif %}">Todos</a>
+        {% for n,lbl in [('kinder','Kínder'),('primaria','Primaria'),('secundaria','Secundaria')] %}
+        <a href="{{ url_for('public.niveles', nivel=n) }}" class="btn btn-sm {% if nivel==n %}btn-pri{% else %}btn-outline-pri{% endif %}">{{lbl}}</a>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% if nivel %}
+      {% set i = info[nivel] %}
+      <div class="card-soft grad-pri text-white mb-4"><div class="card-body py-4">
+        <nav aria-label="breadcrumb"><ol class="breadcrumb mb-2 small"><li class="breadcrumb-item"><a href="{{ url_for('public.niveles') }}" class="text-white">Niveles</a></li><li class="breadcrumb-item active text-white-50">{{i.titulo}}</li></ol></nav>
+        <h3 class="mb-2">{{i.titulo}}</h3>
+        <p class="mb-0 opacity-75">{{i.descripcion}}</p>
+        <div class="mt-2"><span class="badge bg-gold me-1">Grados: {{i.grados | join(', ')}}</span></div>
+      </div></div>
+
+      <div class="row g-4">
+        <div class="col-md-6"><div class="card-soft h-100"><div class="card-header">Metodología</div><div class="card-body">
+          {% if nivel == 'kinder' %}
+          <p class="mb-2">Nivel inicial con metodología de inmersión temprana, acompañamiento afectivo y desarrollo de la autonomía. Atención por grupos de edad K0, K1 y K2 con dinámica de juego y aprendizaje significativo.</p>
+          <ul class="mb-0"><li>Inmersión lingüística natural</li><li>Acompañamiento de auxiliares</li><li>Espacios y recursos adaptados</li><li>Trabajo con familias</li></ul>
+          {% elif nivel == 'primaria' %}
+          <p class="mb-2">Primaria de 1ro a 6to (P1–P6) con inmersión lingüística, lectoescritura trilingüe y vida escolar complementaria (biblioteca, seminarios y eventos deportivos y culturales).</p>
+          <ul class="mb-0"><li>Transición desde Kindergarten</li><li>División de ramas/idiomas desde 5.º grado</li><li>Programa de inclusión</li><li>Acompañamiento psicopedagógico</li></ul>
+          {% else %}
+          <p class="mb-2">Secundaria de 1ro a 6to (S1–S6): grados intermedios (S1–S3) y superiores (S4–S6) hacia el Bachillerato boliviano y el Abitur alemán (DIA), con intercambio estudiantil y orientación vocacional.</p>
+          <ul class="mb-0"><li>Intercambio estudiantil</li><li>Bachillerato Internacional Alemán (DIA)</li><li>Ramas académicas: Ciencias / Alemán</li><li>Actividades fuera del aula</li></ul>
+          {% endif %}
+        </div></div></div>
+        <div class="col-md-6"><div class="card-soft h-100"><div class="card-header">Nuestro equipo</div><div class="card-body">
+          <p class="small text-secondary mb-2">Cada nivel cuenta con dirección, subdirección, coordinación y equipo de apoyo (orientación, psicología, psicopedagogía y biblioteca).</p>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="badge text-bg-light border">Dirección</span><span class="badge text-bg-light border">Subdirección</span><span class="badge text-bg-light border">Coordinación</span><span class="badge text-bg-light border">Orientación</span><span class="badge text-bg-light border">Psicología</span><span class="badge text-bg-light border">Biblioteca</span>
+          </div>
+          <a href="{{ url_for('public.admisiones') }}" class="btn btn-pri mt-3"><i class="bi bi-pencil-square me-1"></i>Formulario de admisión</a>
+        </div></div></div>
+      </div>
+    {% else %}
+      <div class="row g-4">
+        {% for n, titulo, grados in [('kinder','Kindergarten','K0–K2'),('primaria','Primaria','P1–P6'),('secundaria','Secundaria','S1–S6')] %}
+        <div class="col-md-4">
+          <a href="{{ url_for('public.niveles', nivel=n) }}" class="text-reset"><div class="level-card">
+            <div class="ill {% if n=='kinder' %}grad-pri{% elif n=='primaria' %}grad-gold{% else %}{% endif %}" {% if n=='secundaria' %}style="background:linear-gradient(135deg,#6f42c1,#8a5fd0)"{% endif %}>
+              <svg viewBox="0 0 200 140" width="170" height="115"><rect x="20" y="60" width="160" height="70" fill="#fff"/><polygon points="10,62 100,18 190,62" fill="#c9a227"/><text x="100" y="100" text-anchor="middle" fill="#1b3a6b" font-size="14" font-weight="bold">{{grados}}</text></svg>
+            </div>
+            <div class="p-3"><h6 class="mb-1">{{titulo}}</h6><p class="text-secondary small mb-0">{{grados}}</p></div>
+          </div></a>
+        </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

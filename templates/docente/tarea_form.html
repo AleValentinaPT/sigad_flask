@@ -1,0 +1,18 @@
+{% extends "portal_base.html" %}
+{% block title %}Nueva tarea · SIGAD{% endblock %}
+{% block heading %}{{ 'Editar' if tarea else 'Nueva' }} tarea{% endblock %}
+{% block content %}
+<div class="card-soft"><div class="card-body">
+<form method="post">
+  <div class="mb-3"><label class="form-label small">Materia / paralelo (aula)</label>
+    <select class="form-select" name="aula_materia_id" required>
+    {% for am in ams %}<option value="{{am.id}}" {% if tarea and tarea.aula_materia_id==am.id %}selected{% endif %}>{{am.materia.nombre}} — {{am.aula.nombre}}</option>{% endfor %}
+    </select></div>
+  <div class="mb-3"><label class="form-label small">Título</label><input class="form-control" name="titulo" value="{{tarea.titulo if tarea else ''}}" required></div>
+  <div class="mb-3"><label class="form-label small">Descripción</label><textarea class="form-control" name="descripcion" rows="3">{{tarea.descripcion if tarea else ''}}</textarea></div>
+  <div class="mb-3"><label class="form-label small">Fecha de entrega</label><input type="date" class="form-control" name="fecha_entrega" required></div>
+  <button class="btn btn-pri"><i class="bi bi-save me-1"></i>Guardar</button>
+  <a href="{{ url_for('docente.tareas') }}" class="btn btn-outline-pri">Cancelar</a>
+</form>
+</div></div>
+{% endblock %}

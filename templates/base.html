@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{inst.nombre}} · Deutsche Schule La Paz{% endblock %}</title>
+  <meta name="description" content="Sistema de gestión académica del Colegio Alemán Mariscal Braun (Deutsche Schule La Paz).">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+{# Navbar público #}
+<nav class="pub-nav">
+  <div class="container d-flex align-items-center justify-content-between py-2">
+    <a class="brand" href="{{ url_for('public.inicio') }}">
+      {% from "macros.html" import crest %}
+      {{ crest(38) }}
+      <div><b>{{inst.nombre}}</b><small>{{inst.aleman}} · 1923</small></div>
+    </a>
+    <div class="d-none d-lg-flex align-items-center gap-3">
+      <a href="{{ url_for('public.inicio') }}" class="text-secondary small fw-medium">Inicio</a>
+      <a href="{{ url_for('public.nosotros') }}" class="text-secondary small fw-medium">Nosotros</a>
+      <a href="{{ url_for('public.niveles') }}" class="text-secondary small fw-medium">Niveles</a>
+      <a href="{{ url_for('public.admisiones') }}" class="text-secondary small fw-medium">Admisiones</a>
+      <a href="{{ url_for('public.servicios') }}" class="text-secondary small fw-medium">Servicios</a>
+      <a href="{{ url_for('public.contacto') }}" class="text-secondary small fw-medium">Contacto</a>
+      {% if current_user.is_authenticated %}
+        <a href="{{ url_for('common.dashboard') }}" class="btn btn-pri btn-sm px-3"><i class="bi bi-grid me-1"></i>Mi portal</a>
+      {% else %}
+        <a href="{{ url_for('auth.login') }}" class="btn btn-pri btn-sm px-3"><i class="bi bi-box-arrow-in-right me-1"></i>Acceder</a>
+      {% endif %}
+    </div>
+    <button class="btn btn-outline-pri btn-sm d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#mobileNav"><i class="bi bi-list"></i></button>
+  </div>
+</nav>
+
+{# Offcanvas móvil #}
+<div class="offcanvas offcanvas-end" tabindex="-1" id="mobileNav">
+  <div class="offcanvas-header"><h5 class="offcanvas-title text-pri">Menú</h5><button class="btn-close" data-bs-dismiss="offcanvas"></button></div>
+  <div class="offcanvas-body d-flex flex-column gap-2">
+    <a href="{{ url_for('public.inicio') }}" class="text-secondary">Inicio</a>
+    <a href="{{ url_for('public.nosotros') }}" class="text-secondary">Nosotros</a>
+    <a href="{{ url_for('public.niveles') }}" class="text-secondary">Niveles</a>
+    <a href="{{ url_for('public.admisiones') }}" class="text-secondary">Admisiones</a>
+    <a href="{{ url_for('public.servicios') }}" class="text-secondary">Servicios</a>
+    <a href="{{ url_for('public.contacto') }}" class="text-secondary">Contacto</a>
+    <hr>
+    {% if current_user.is_authenticated %}
+      <a href="{{ url_for('common.dashboard') }}" class="btn btn-pri"><i class="bi bi-grid me-1"></i>Mi portal</a>
+    {% else %}
+      <a href="{{ url_for('auth.login') }}" class="btn btn-pri"><i class="bi bi-box-arrow-in-right me-1"></i>Acceder</a>
+    {% endif %}
+  </div>
+</div>
+
+{# Flashes #}
+<div class="container mt-3">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for cat, msg in messages %}
+        <div class="alert alert-{{'danger' if cat=='error' else cat}} alert-dismissible fade show mb-2">{{msg}}<button class="btn-close" data-bs-dismiss="alert"></button></div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+</div>
+
+{% block content %}{% endblock %}
+
+{# Footer #}
+<footer class="pt-5 pb-4 mt-4">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-5">
+        <div class="brand mb-3">{{ crest(36) }}<div><b>{{inst.nombre}}</b><small>{{inst.aleman}} · Fundado {{inst.fundacion}}</small></div></div>
+        <p class="small" style="opacity:.8">SIGAD — Sistema de Gestión Académica del Colegio Alemán "Mariscal Braun". Portales por roles: administración, secretaría, docentes y estudiantes.</p>
+      </div>
+      <div class="col-md-3">
+        <h6 class="text-gold mb-3">Niveles</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2">Kindergarten (K0–K2)</li>
+          <li class="mb-2">Primaria (P1–P6)</li>
+          <li class="mb-2">Secundaria (S1–S6)</li>
+          <li class="mb-2">Bachillerato + Abitur</li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h6 class="text-gold mb-3">Contacto</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><i class="bi bi-geo-alt me-2"></i>{{inst.direccion}}</li>
+          <li class="mb-2"><i class="bi bi-telephone me-2"></i>{{inst.telefonos}}</li>
+          <li class="mb-2"><i class="bi bi-envelope me-2"></i>{{inst.email}}</li>
+        </ul>
+      </div>
+    </div>
+    <hr class="my-3" style="border-color:rgba(255,255,255,.1)">
+    <div class="d-flex flex-wrap justify-content-between small" style="opacity:.7">
+      <span>© {{gestion}} {{inst.nombre}}</span><span>SIGAD v2.0 · Flask</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

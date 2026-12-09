@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Servicios · {{inst.nombre}}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h2>Servicios</h2>
+    <p class="text-secondary">Servicios complementarios para las familias del colegio: transporte, comedor, espacios y pago de pensiones.</p>
+
+    <div class="row g-4 mt-2">
+      <div class="col-md-6 col-lg-3"><div class="card-soft h-100"><div class="card-body"><div class="feature-icon bg-pri text-white mb-2"><i class="bi bi-bus-front-fill"></i></div><h6>Transporte</h6><p class="small text-secondary mb-0">Coordinación y supervisión en puerta. Solicitud del servicio vía formulario.</p></div></div></div>
+      <div class="col-md-6 col-lg-3"><div class="card-soft h-100"><div class="card-body"><div class="feature-icon bg-gold text-white mb-2"><i class="bi bi-cup-hot-fill"></i></div><h6>Comedor</h6><p class="small text-secondary mb-0">Cafetería y almuerzo con pedidos anticipados. Menú semanal disponible.</p></div></div></div>
+      <div class="col-md-6 col-lg-3"><div class="card-soft h-100"><div class="card-body"><div class="feature-icon" style="background:#f3ecff;color:#6f42c1"><i class="bi bi-building-fill"></i></div><h6 class="mt-2">Nuestros espacios</h6><p class="small text-secondary mb-0">Biblioteca, áreas verdes, deportivas, aulas, laboratorios, auditorio y comedor.</p></div></div></div>
+      <div class="col-md-6 col-lg-3"><div class="card-soft h-100"><div class="card-body"><div class="feature-icon" style="background:#e7f7ec;color:#198754"><i class="bi bi-credit-card-fill"></i></div><h6 class="mt-2">Pago de pensiones</h6><p class="small text-secondary mb-0">Banco BISA (portal SIP / QR) y Banco BCP (portal web / Hub de cobranzas).</p></div></div></div>
+    </div>
+
+    {# Menú del comedor #}
+    <div class="card-soft mt-4"><div class="card-header d-flex justify-content-between"><span>Menú del comedor (semana actual)</span><span class="small text-secondary">Almuerzo</span></div>
+      <div class="table-responsive"><table class="table align-middle mb-0">
+        <thead><tr><th>Día</th><th>Fecha</th><th>Plato</th></tr></thead>
+        <tbody>
+        {% if menu %}
+          {% for m in menu %}<tr><td><b>{{m.dia}}</b></td><td>{{m.fecha.strftime('%d/%m/%Y')}}</td><td>{{m.plato}}</td></tr>{% endfor %}
+        {% else %}<tr><td colspan="3" class="text-center text-secondary py-3">Menú no publicado esta semana.</td></tr>{% endif %}
+        </tbody>
+      </table></div>
+    </div>
+
+    {# Galería de espacios #}
+    <h5 class="mt-4 mb-2">Nuestros espacios</h5>
+    <div class="row g-2">
+      {% set esp = [('Biblioteca','bi-book'),('Áreas verdes','bi-tree-fill'),('Áreas deportivas','bi-trophy-fill'),('Aulas','bi-easel2-fill'),('Laboratorios','bi-flask'),('Auditorio','bi-mic-fill'),('Comedor','bi-cup-straw')] %}
+      {% for t,ic in esp %}<div class="col-6 col-md-3"><div class="card-soft text-center p-3"><i class="bi {{ic}} fs-2 text-pri"></i><div class="small mt-1">{{t}}</div></div></div>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "portal_base.html" %}
+{% from "macros.html" import empty %}
+{% block title %}Materias · SIGAD{% endblock %}
+{% block heading %}Catálogo de materias{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div class="text-secondary small">{{rows|length}} materias en el catálogo.</div>
+  <a href="{{ url_for('admin.materia_nuevo') }}" class="btn btn-pri btn-sm"><i class="bi bi-plus-lg me-1"></i>Nueva materia</a>
+</div>
+<div class="table-responsive"><table class="table table-hover align-middle">
+  <thead><tr><th>Código</th><th>Materia</th><th>Área</th><th>Nivel</th><th class="text-end">Acción</th></tr></thead>
+  <tbody>{% for m in rows %}<tr>
+    <td><code>{{m.codigo}}</code></td><td><b>{{m.nombre}}</b></td><td><span class="badge text-bg-light border">{{m.area}}</span></td>
+    <td>{% if m.nivel %}<span class="badge badge-nivel-{{m.nivel}}">{{m.nivel|capitalize}}</span>{% else %}Ambos{% endif %}</td>
+    <td class="text-end"><form method="post" action="{{ url_for('admin.materia_eliminar', mid=m.id) }}" class="d-inline" onsubmit="return confirm('¿Eliminar materia {{m.nombre}}?')"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form></td>
+  </tr>{% endfor %}</tbody>
+</table></div>
+{% if not rows %}{{ empty('No hay materias.', 'bi-journal-bookmark') }}{% endif %}
+{% endblock %}

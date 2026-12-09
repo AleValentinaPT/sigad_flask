@@ -1,0 +1,23 @@
+{% extends "portal_base.html" %}
+{% from "macros.html" import grade %}
+{% block title %}Entregar tarea · SIGAD{% endblock %}
+{% block heading %}Entrega de tarea{% endblock %}
+{% block content %}
+<div class="card-soft"><div class="card-body">
+  <h5>{{tarea.titulo}}</h5>
+  <p class="text-secondary small">{{tarea.aula_materia.materia.nombre}} · {{tarea.aula_materia.aula.nombre}}</p>
+  {% if tarea.descripcion %}<p>{{tarea.descripcion}}</p>{% endif %}
+  <div class="row small text-secondary mb-3">
+    <div class="col-6"><i class="bi bi-calendar-plus me-1"></i>Asignada: {{tarea.fecha_asignacion.strftime('%d/%m/%Y')}}</div>
+    <div class="col-6"><i class="bi bi-calendar-check me-1"></i>Entrega: {{tarea.fecha_entrega.strftime('%d/%m/%Y')}}</div>
+  </div>
+  <form method="post" enctype="multipart/form-data">
+    <div class="mb-3"><label class="form-label small">Comentario</label><textarea class="form-control" name="comentario" rows="3">{{entrega.comentario if entrega and entrega.comentario else ''}}</textarea></div>
+    <div class="mb-3"><label class="form-label small">Archivo (opcional)</label><input class="form-control" type="file" name="archivo">
+    {% if entrega and entrega.archivo %}<div class="form-text small">Entrega actual: {{entrega.archivo}} (calificación: {{ grade(entrega.calificacion) }})</div>{% endif %}
+    </div>
+    <button class="btn btn-pri"><i class="bi bi-send me-1"></i>Guardar entrega</button>
+    <a href="{{ url_for('estudiante.materias') }}" class="btn btn-outline-pri">Cancelar</a>
+  </form>
+</div></div>
+{% endblock %}

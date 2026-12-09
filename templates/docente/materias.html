@@ -1,0 +1,18 @@
+{% extends "portal_base.html" %}
+{% from "macros.html" import empty %}
+{% block title %}Materias/paralelos · SIGAD{% endblock %}
+{% block heading %}Mis materias y paralelos{% endblock %}
+{% block content %}
+{% if data %}
+<div class="table-responsive"><table class="table table-hover align-middle">
+  <thead><tr><th>Aula</th><th>Materia</th><th class="text-center">Estudiantes</th><th class="text-end">Acciones</th></tr></thead>
+  <tbody>{% for r in data %}{% set am = r.am %}
+  <tr><td><b>{{am.aula.nombre}}</b></td><td>{{am.materia.nombre}}</td><td class="text-center">{{r.estudiantes}}</td>
+    <td class="text-end">
+      <a href="{{ url_for('docente.notas', am_id=am.id) }}" class="btn btn-sm btn-outline-pri me-1"><i class="bi bi-pencil me-1"></i>Notas</a>
+      <a href="{{ url_for('docente.asistencia', am_id=am.id) }}" class="btn btn-sm btn-outline-success"><i class="bi bi-check2 me-1"></i>Lista</a>
+    </td></tr>
+  {% endfor %}</tbody>
+</table></div>
+{% else %}{{ empty('No tiene materas asignadas.', 'bi-journal-x') }}{% endif %}
+{% endblock %}

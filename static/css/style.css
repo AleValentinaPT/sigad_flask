@@ -1,0 +1,79 @@
+:root{
+  --pri:#1b3a6b; --gold:#c9a227; --ink:#1f2733; --muted:#6b7280; --bg:#eef2f7;
+  --pri-dark:#13243f;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif}
+a{text-decoration:none}
+.text-pri{color:var(--pri)!important}
+.bg-pri{background:var(--pri)!important}
+.text-gold{color:var(--gold)!important}
+.bg-gold{background:var(--gold)!important}
+.grad-pri{background:linear-gradient(135deg,#1b3a6b 0%,#264d8a 55%,#3a6cb0 100%)}
+.grad-gold{background:linear-gradient(135deg,#c9a227,#e6c34d)}
+.btn-pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn-pri:hover{filter:brightness(1.1);background:var(--pri);border-color:var(--pri);color:#fff}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn-gold:hover{filter:brightness(1.08);background:var(--gold);border-color:var(--gold);color:#fff}
+.btn-outline-pri{color:var(--pri);border-color:var(--pri)}
+.btn-outline-pri:hover{background:var(--pri);border-color:var(--pri);color:#fff}
+.form-control:focus,.form-select:focus{border-color:var(--pri);box-shadow:0 0 0 .2rem rgba(27,58,107,.15)}
+
+/* Public nav */
+.pub-nav{position:sticky;top:0;z-index:1030;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid #e3e8ef}
+.brand{display:flex;align-items:center;gap:.55rem}
+.brand img,.brand svg{width:38px;height:38px}
+.brand b{display:block;font-size:.98rem;color:var(--pri);line-height:1.05}
+.brand small{font-size:.68rem;color:var(--muted)}
+
+/* Hero */
+.hero{position:relative;color:#fff;overflow:hidden}
+.hero .grad-pri{position:absolute;inset:0;z-index:0}
+.hero .overlay{position:absolute;inset:0;z-index:1;background:radial-gradient(1000px 360px at 78% -10%,rgba(201,162,39,.32),transparent),linear-gradient(120deg,rgba(0,0,0,.45),rgba(0,0,0,.05))}
+.hero .container{position:relative;z-index:2;padding:clamp(2.6rem,8vw,6rem) 0}
+.stat-chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:.9rem;text-align:center}
+.stat-chip b{font-size:1.4rem;display:block}
+.section{padding:clamp(2.2rem,5vw,4rem) 0}
+.section h2{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;color:var(--pri)}
+.level-card{border:0;border-radius:16px;overflow:hidden;box-shadow:0 10px 26px rgba(27,58,107,.08);background:#fff;transition:transform .25s}
+.level-card:hover{transform:translateY(-5px)}
+.level-card .ill{height:150px;display:flex;align-items:center;justify-content:center}
+.feature-icon{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.35rem}
+
+/* Footer */
+footer{background:#13243f;color:#cfd8e8}
+footer a{color:#cfd8e8}
+footer .brand b{color:#fff}
+
+/* Portal shell */
+.app-shell{display:flex;min-height:100vh}
+.sidebar{width:248px;flex-shrink:0;background:var(--pri-dark);color:#cfd8e8;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sidebar .brand{padding:1rem 1.1rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.sidebar .brand b{color:#fff}
+.sidebar .nav-link{color:#cfd8e8;border-radius:10px;margin:2px .6rem;padding:.55rem .8rem;display:flex;align-items:center;gap:.65rem;font-size:.9rem;cursor:pointer}
+.sidebar .nav-link:hover{background:rgba(255,255,255,.07);color:#fff}
+.sidebar .nav-link.active{background:var(--pri);color:#fff}
+.sidebar .nav-link i{font-size:1.05rem;width:20px;text-align:center}
+.sidebar .role-badge{font-size:.68rem;margin:1.2rem .8rem .25rem;text-transform:uppercase;letter-spacing:.08em;color:var(--gold)}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:1020;background:#fff;border-bottom:1px solid #e3e8ef;padding:.55rem 1rem;display:flex;align-items:center;gap:.8rem}
+.content{padding:1.3rem;flex:1}
+.kpi{background:#fff;border-radius:14px;padding:.9rem 1.1rem;box-shadow:0 6px 16px rgba(27,58,107,.06);border:1px solid #eef2f7}
+.kpi .ic{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.card-soft{background:#fff;border:1px solid #eef2f7;border-radius:14px;box-shadow:0 6px 16px rgba(27,58,107,.05)}
+.card-soft .card-header{background:#fff;border-bottom:1px solid #eef2f7;font-weight:700}
+.table thead th{background:#f4f7fb;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:#54607a}
+.badge-nivel-kinder{background:#e7f7ec;color:#198754}
+.badge-nivel-primaria{background:#e7f0ff;color:#1b3a6b}
+.badge-nivel-secundaria{background:#f3ecff;color:#6f42c1}
+.grade-pill{display:inline-block;min-width:36px;text-align:center;padding:2px 8px;border-radius:8px;font-weight:700;font-size:.83rem}
+.empty{padding:2rem 1rem;text-align:center;color:var(--muted)}
+.empty i{font-size:2.2rem;display:block;margin-bottom:.5rem;opacity:.5}
+.step-pill{flex:1;text-align:center;padding:.5rem;border-radius:10px;border:1px solid #e3e8ef;background:#fff;font-size:.78rem}
+.step-pill.active{background:var(--pri);color:#fff;border-color:var(--pri)}
+@media(max-width:991px){
+  .sidebar{position:fixed;left:0;top:0;z-index:1050;transform:translateX(-100%);transition:transform .25s}
+  .sidebar.open{transform:translateX(0)}
+  .backdrop{position:fixed;inset:0;background:rgba(15,31,61,.5);z-index:1040;display:none}
+  .backdrop.show{display:block}
+}

@@ -1,0 +1,37 @@
+{% extends "portal_base.html" %}
+{% from "macros.html" import kpi %}
+{% block title %}Panel administración · SIGAD{% endblock %}
+{% block heading %}Panel de supervisión integral{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+  <div><h4 class="mb-1">Bienvenido/a, {{current_user.nombres}}</h4><p class="text-secondary mb-0 small">Gestión académica {{gestion}} · {{inst.nombre}}</p></div>
+</div>
+<div class="row g-3 mb-2">
+  <div class="col-6 col-lg-3">{{ kpi('bi-mortarboard-fill','#1b3a6b','Estudiantes', stats.estudiantes) }}</div>
+  <div class="col-6 col-lg-3">{{ kpi('bi-person-badge-fill','#fd7e14','Docentes', stats.docentes) }}</div>
+  <div class="col-6 col-lg-3">{{ kpi('bi-door-open-fill','#6f42c1','Aulas', stats.aulas) }}</div>
+  <div class="col-6 col-lg-3">{{ kpi('bi-journal-bookmark-fill','#198754','Materias', stats.materias) }}</div>
+</div>
+<div class="row g-3 mb-2">
+  <div class="col-6 col-lg-3">{{ kpi('bi-diagram-3-fill','#0d6efd','Asignaciones', stats.asignaciones) }}</div>
+  <div class="col-6 col-lg-3">{{ kpi('bi-pencil-square','#dc3545','Calificaciones', stats.calificaciones) }}</div>
+  <div class="col-6 col-lg-3">{{ kpi('bi-graph-up-arrow','#c9a227','Promedio general', stats.promedio, '/ 100') }}</div>
+  <div class="col-6 col-lg-3">{{ kpi('bi-calendar-check-fill','#198754','Asistencia', stats.asistencia_rate~'%') }}</div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card-soft h-100"><div class="card-header">Estudiantes por nivel</div><div class="card-body"><canvas id="chNivel" height="170"></canvas></div></div></div>
+  <div class="col-lg-6"><div class="card-soft h-100"><div class="card-header">Postulaciones pendientes</div><div class="card-body d-flex flex-column justify-content-center align-items-center">
+    <div class="display-4 text-pri fw-bold">{{stats.postulaciones}}</div><div class="text-secondary small">postulaciones por revisar</div>
+    <a href="{{ url_for('secretaria.admisiones') }}" class="btn btn-outline-pri btn-sm mt-3"><i class="bi bi-envelope-paper me-1"></i>Ir a admisiones</a>
+  </div></div></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+new Chart(document.getElementById('chNivel'),{type:'bar',data:{
+  labels:[{% for n,c in por_nivel %}{{n|tojson}}{% if not loop.last %},{% endif %}{% endfor %}],
+  datasets:[{label:'Estudiantes',data:[{% for n,c in por_nivel %}{{c}}{% if not loop.last %},{% endif %}{% endfor %}],backgroundColor:['#198754','#1b3a6b','#6f42c1'],borderRadius:8}]
+},options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}});
+</script>
+{% endblock %}

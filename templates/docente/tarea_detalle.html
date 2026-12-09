@@ -1,0 +1,33 @@
+{% extends "portal_base.html" %}
+{% from "macros.html" import grade, empty %}
+{% block title %}Tarea · SIGAD{% endblock %}
+{% block heading %}Detalle de tarea{% endblock %}
+{% block content %}
+<div class="card-soft mb-3"><div class="card-body">
+  <div class="d-flex justify-content-between">
+    <h5 class="mb-1">{{tarea.titulo}}</h5>
+    <form method="post" action="{{ url_for('docente.tarea_eliminar', tarea_id=tarea.id) }}" onsubmit="return confirm('¿Eliminar esta tarea y sus entregas?')">
+      <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+    </form>
+  </div>
+  <p class="text-secondary small mb-0">{{tarea.aula_materia.materia.nombre}} · {{tarea.aula_materia.aula.nombre}} · Entrega: {{tarea.fecha_entrega.strftime('%d/%m/%Y')}}</p>
+  {% if tarea.descripcion %}<p class="mt-2 mb-0">{{tarea.descripcion}}</p>{% endif %}
+</div></div>
+<h6>Entregas de los estudiantes</h6>
+{% if entregas %}
+<div class="table-responsive"><table class="table table-hover align-middle">
+  <thead><tr><th>Estudiante</th><th>Comentario</th><th>Fecha</th><th class="text-center">Calificación</th><th class="text-end">Acción</th></tr></thead>
+  <tbody>{% for e in entregas %}
+  <tr><td><b>{{e.estudiante.nombre_completo}}</b></td><td class="small">{{e.comentario or '—'}}{% if e.archivo %} <span class="badge text-bg-light border">{{e.archivo}}</span>{% endif %}</td>
+    <td class="small">{{e.fecha_entrega.strftime('%d/%m %H:%M')}}</td>
+    <td class="text-center">{{ grade(e.calificacion) }}</td>
+    <td class="text-end">
+      <form method="post" action="{{ url_for('docente.tarea_calificar', tarea_id=tarea.id, entrega_id=e.id) }}" class="d-flex gap-1 justify-content-end">
+        <input type="number" name="calificacion" min="0" max="100" value="{{e.calificacion if e.calificacion is not none else ''}}" class="form-control form-control-sm" style="width:80px" placeholder="0-100">
+        <button class="btn btn-sm btn-success"><i class="bi bi-check-lg"></i></button>
+      </form>
+    </td></tr>
+  {% endfor %}</tbody>
+</table></div>
+{% else %}{{ empty('Aún no hay entregas.', 'bi-inbox') }}{% endif %}
+{% endblock %}
